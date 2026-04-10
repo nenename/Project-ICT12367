@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% block title %}💊 คลังยา - MediStock{% endblock %}
+{% block page_title %}🌸 คลังยา MediStock{% endblock %}
+{% block page_sub %}จัดการสต็อกยาทั้งหมด — โรงพยาบาลพิชัย น่ารักมาก 💕{% endblock %}
+
+{% block kpi %}
+<div class="kpi-row">
+    <div class="row g-3">
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#ffd6e7;">💊</div>
+                <div>
+                    <div class="kpi-num" style="color:#e879a0;">{{ total }}</div>
+                    <div class="kpi-label">รายการยาทั้งหมด</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#d4f0c0;">✅</div>
+                <div>
+                    <div class="kpi-num" style="color:#16a34a;">{{ ready }}</div>
+                    <div class="kpi-label">พร้อมใช้งาน</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#fffacd;">⚠️</div>
+                <div>
+                    <div class="kpi-num" style="color:#ca8a04;">{{ low }}</div>
+                    <div class="kpi-label">ใกล้หมด</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#ffd6e7;">❌</div>
+                <div>
+                    <div class="kpi-num" style="color:#e11d48;">{{ out }}</div>
+                    <div class="kpi-label">หมดสต็อก</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Search -->
+<div class="search-box">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span style="font-size:1.2rem;">🔍</span>
+        <span class="fw-bold" style="color:#c0405a;">ค้นหาและกรองรายการยา</span>
+        <span style="font-size:1rem;">💊</span>
+    </div>
+    <form method="GET">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-bold" style="color:#c06080;">🔎 ค้นหาชื่อยา / รหัสยา</label>
+                <div class="input-group">
+                    <span class="input-group-text">🔍</span>
+                    <input type="text" name="name" class="form-control" placeholder="ชื่อยา หรือ MED-XXXXX..." value="{{ query_name }}">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-bold" style="color:#c06080;">🏷️ กรองตามหมวดหมู่</label>
+                <select name="category" class="form-select">
+                    <option value="">— ทุกหมวดหมู่ 💊 —</option>
+                    <option value="ยาแก้ปวด"            {% if query_category == 'ยาแก้ปวด' %}selected{% endif %}>🩹 ยาแก้ปวด</option>
+                    <option value="ยาปฏิชีวนะ"          {% if query_category == 'ยาปฏิชีวนะ' %}selected{% endif %}>💉 ยาปฏิชีวนะ</option>
+                    <option value="ยาลดความดัน"         {% if query_category == 'ยาลดความดัน' %}selected{% endif %}>❤️ ยาลดความดัน</option>
+                    <option value="ยาเบาหวาน"           {% if query_category == 'ยาเบาหวาน' %}selected{% endif %}>🍬 ยาเบาหวาน</option>
+                    <option value="ยาหัวใจ"             {% if query_category == 'ยาหัวใจ' %}selected{% endif %}>💓 ยาหัวใจ</option>
+                    <option value="วิตามิน"             {% if query_category == 'วิตามิน' %}selected{% endif %}>⭐ วิตามิน</option>
+                    <option value="ยาแก้แพ้"            {% if query_category == 'ยาแก้แพ้' %}selected{% endif %}>🤧 ยาแก้แพ้</option>
+                    <option value="ยาระบบทางเดินอาหาร" {% if query_category == 'ยาระบบทางเดินอาหาร' %}selected{% endif %}>🫃 ยาระบบทางเดินอาหาร</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn-main flex-fill">🔍 ค้นหา</button>
+                    <a href="{% url 'index' %}" class="btn-out">✖️</a>
+                </div>
+            </div>
+        </div>
+    </form>
+    {% if query_name or query_category %}
+    <div class="mt-2 pt-2 border-top border-pink">
+        <small style="color:#c06080;">
+            พบ <strong style="color:#e879a0;">{{ meds|length }}</strong> รายการ 🌸 &nbsp;
+            {% if query_name %}<span class="cat-tag me-1">{{ query_name }}</span>{% endif %}
+            {% if query_category %}<span class="cat-tag">{{ query_category }}</span>{% endif %}
+        </small>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Table -->
+<div class="panel">
+    <div class="panel-head">
+        <span class="panel-title">📋 ตารางรายการยา 💊</span>
+        <div class="d-flex align-items-center gap-2">
+            <span class="cat-tag">{{ meds|length }} รายการ</span>
+            <a href="{% url 'add_medicine' %}" class="btn-main" style="padding:6px 16px;font-size:0.82rem;">
+                ➕ เพิ่มยา
+            </a>
+        </div>
+    </div>
+
+    {% if meds %}
+    <div class="table-responsive">
+        <table class="table tbl table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>🔖 รหัสยา</th>
+                    <th>💊 ชื่อยา</th>
+                    <th>🏷️ หมวดหมู่</th>
+                    <th class="text-center">📦 คงเหลือ</th>
+                    <th class="text-center">💰 ราคา/หน่วย</th>
+                    <th>🏭 บริษัท</th>
+                    <th class="text-center">📅 วันหมดอายุ</th>
+                    <th class="text-center">🏷️ สถานะ</th>
+                    <th class="text-center">⚙️ จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in meds %}
+                <tr>
+                    <td style="color:#c06080;font-weight:600;">{{ forloop.counter }}</td>
+                    <td><code>{{ m.med_code }}</code></td>
+                    <td>
+                        <div class="fw-bold" style="color:#c0405a;">{{ m.name }}</div>
+                        {% if m.note %}<div style="color:#c06080;font-size:0.77rem;">{{ m.note|truncatechars:35 }}</div>{% endif %}
+                    </td>
+                    <td><span class="cat-tag">{{ m.category }}</span></td>
+                    <td class="text-center">
+                        <span class="fw-bold" style="color:#e879a0;">{{ m.stock }}</span>
+                        <span style="color:#c06080;font-size:0.8rem;"> {{ m.unit }}</span>
+                    </td>
+                    <td class="text-center">
+                        <span class="fw-bold" style="color:#16a34a;">฿{{ m.price }}</span>
+                    </td>
+                    <td style="color:#c06080;font-size:0.82rem;">{{ m.supplier }}</td>
+                    <td class="text-center" style="color:#c06080;font-size:0.82rem;">{{ m.expire_date }}</td>
+                    <td class="text-center">
+                        {% if m.status == 'พร้อมใช้' %}<span class="b-ready">{{ m.status }}</span>
+                        {% elif m.status == 'ใกล้หมด' %}<span class="b-low">{{ m.status }}</span>
+                        {% else %}<span class="b-out">{{ m.status }}</span>{% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{% url 'edit_medicine' m.pk %}"
+                           class="btn btn-sm text-white me-1"
+                           style="background:linear-gradient(135deg,#ff9eca,#ffb3d9);border:none;border-radius:12px;padding:5px 10px;font-weight:700;">
+                            ✏️
+                        </a>
+                        <a href="{% url 'delete_medicine' m.pk %}"
+                           class="btn btn-sm text-white"
+                           style="background:linear-gradient(135deg,#fb923c,#fbbf24);border:none;border-radius:12px;padding:5px 10px;font-weight:700;">
+                            🗑️
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <div style="font-size:5rem;animation:heroFloat 2s ease-in-out infinite;display:inline-block;">💊</div>
+        <p style="color:#c06080;margin-top:14px;font-size:1.1rem;font-weight:700;">ยังไม่มีรายการยาเลย 🥺</p>
+        <a href="{% url 'add_medicine' %}" class="btn-main mt-3">➕ เพิ่มยาชิ้นแรก</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
