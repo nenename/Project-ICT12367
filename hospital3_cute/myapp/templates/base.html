@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}🏥 MediStock — โรงพยาบาลพิชัย{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink:     #ff6eb4;
+            --pink-lt:  #ffd6e7;
+            --pink-md:  #ffb3d9;
+            --mint:     #34d399;
+            --mint-lt:  #d4f0c0;
+            --sky:      #60d4f5;
+            --sky-lt:   #c8f0fe;
+            --lav:      #a78bfa;
+            --lav-lt:   #e8d5ff;
+            --bg:       #fff5f9;
+            --card:     #ffffff;
+            --border:   #ffd6e7;
+            --text:     #5a2040;
+            --muted:    #c06080;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Cute background pattern */
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255,182,213,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(167,139,250,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 60% 30%, rgba(96,212,245,0.08) 0%, transparent 40%);
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ===== NAVBAR ===== */
+        .topnav {
+            height: 64px;
+            background: linear-gradient(135deg, #ff9eca, #ffb3d9, #c8b5fd, #60d4f5);
+            background-size: 300% 300%;
+            animation: navColor 6s ease infinite;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 28px;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 20px rgba(255,110,180,0.25);
+        }
+
+        @keyframes navColor {
+            0%,100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+        .brand-icon {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            animation: heartBeat2 2.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat2 {
+            0%,100% { transform: scale(1); }
+            20%      { transform: scale(1.12); }
+            40%      { transform: scale(1); }
+            60%      { transform: scale(1.07); }
+        }
+
+        .brand-name { color: #fff; font-weight: 800; font-size: 1.05rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .brand-sub  { color: rgba(255,255,255,0.8); font-size: 0.7rem; }
+
+        .nav-menu { display: flex; gap: 4px; }
+
+        .nav-menu a {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 14px; border-radius: 20px;
+            text-decoration: none; font-size: 0.86rem; font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            transition: all 0.2s;
+        }
+
+        .nav-menu a:hover { background: rgba(255,255,255,0.25); color: #fff; transform: translateY(-1px); }
+        .nav-menu a.active { background: rgba(255,255,255,0.3); color: #fff; font-weight: 800; }
+
+        /* ===== PAGE HEADER ===== */
+        .page-hdr {
+            background: linear-gradient(135deg, #ffb3d9, #ffd6e7, #e8d5ff, #c8f0fe);
+            background-size: 300% 300%;
+            animation: navColor 8s ease infinite;
+            padding: 28px 32px 75px;
+            position: relative; overflow: hidden;
+        }
+
+        .page-hdr::before {
+            content: '🌸';
+            position: absolute; left: 20px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 5rem; opacity: 0.15;
+            animation: spinSlow 8s linear infinite;
+        }
+
+        .page-hdr::after {
+            content: '💊';
+            position: absolute; right: 60px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 6rem; opacity: 0.12;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow { 0% { transform: translateY(-50%) rotate(0deg); } 100% { transform: translateY(-50%) rotate(360deg); } }
+        @keyframes floatIcon { 0%,100% { transform: translateY(-55%); } 50% { transform: translateY(-45%); } }
+
+        .page-hdr h1 { font-size: 1.7rem; font-weight: 800; color: #c0405a; margin-bottom: 5px; }
+        .page-hdr p  { color: #e879a0; font-size: 0.9rem; font-weight: 600; }
+
+        /* ===== KPI ===== */
+        .kpi-row { margin-top: -46px; padding: 0 32px; margin-bottom: 26px; position: relative; z-index: 2; }
+
+        .kpi-card {
+            background: #fff;
+            border-radius: 20px; padding: 18px 20px;
+            border: 2px solid var(--pink-lt);
+            box-shadow: 0 4px 20px rgba(255,110,180,0.1);
+            display: flex; align-items: center; gap: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .kpi-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 28px rgba(255,110,180,0.2); }
+
+        .kpi-icon {
+            width: 52px; height: 52px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; flex-shrink: 0;
+            animation: iconBounce2 2.5s ease-in-out infinite;
+        }
+
+        .kpi-card:nth-child(2) .kpi-icon { animation-delay: 0.4s; }
+        .kpi-card:nth-child(3) .kpi-icon { animation-delay: 0.8s; }
+        .kpi-card:nth-child(4) .kpi-icon { animation-delay: 1.2s; }
+
+        @keyframes iconBounce2 {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            25%      { transform: translateY(-5px) rotate(5deg); }
+            75%      { transform: translateY(-3px) rotate(-3deg); }
+        }
+
+        .kpi-num   { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+        .kpi-label { font-size: 0.76rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+        /* ===== CONTENT ===== */
+        .content { padding: 0 32px 48px; position: relative; z-index: 1; }
+
+        /* ===== PANEL ===== */
+        .panel {
+            background: #fff;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 16px rgba(255,110,180,0.08);
+            overflow: hidden; margin-bottom: 24px;
+        }
+
+        .panel-head {
+            padding: 14px 22px; border-bottom: 2px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(135deg, #fff0f5, #ffd6e7, #f0f0ff);
+        }
+
+        .panel-title {
+            font-weight: 800; font-size: 0.95rem; color: #c0405a;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-box {
+            background: #fff; border-radius: 20px;
+            border: 2px solid var(--border);
+            padding: 18px 22px; margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(255,110,180,0.07);
+        }
+
+        /* ===== FORM ===== */
+        .form-control, .form-select {
+            border: 2px solid var(--pink-md) !important;
+            border-radius: 12px !important;
+            color: var(--text) !important;
+            background: #fff8fc !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--pink) !important;
+            box-shadow: 0 0 0 3px rgba(255,110,180,0.15) !important;
+            background: #fff !important;
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, var(--pink), #ff9eca) !important;
+            border: none !important; color: #fff !important;
+            border-radius: 12px 0 0 12px !important;
+        }
+
+        /* ===== TABLE ===== */
+        .tbl thead th {
+            background: linear-gradient(135deg, #ff9eca, #ffb3d9, #c8b5fd);
+            background-size: 200% 200%;
+            animation: navColor 4s ease infinite;
+            color: #fff; font-weight: 800; border: none;
+            padding: 13px 16px; font-size: 0.84rem; white-space: nowrap;
+        }
+
+        .tbl td {
+            padding: 12px 16px; vertical-align: middle;
+            font-size: 0.88rem; border-color: #ffe8f0; color: #5a2040;
+        }
+
+        .tbl tbody tr { transition: all 0.15s; }
+        .tbl tbody tr:hover { background: #fff0f5; }
+
+        /* ===== BADGES ===== */
+        .b-ready { background:#d4f0c0;color:#145a2a;padding:4px 14px;border-radius:20px;font-size:0.77rem;font-weight:700;border:1.5px solid #a3d98a; }
+        .b-low   { background:#fffacd;color:#7a5a00;padding:4px 14px;border-radius:20px;font-size:0.77rem;font-weight:700;border:1.5px solid #f0d080; }
+        .b-out   { background:#ffd6e7;color:#a0102a;padding:4px 14px;border-radius:20px;font-size:0.77rem;font-weight:700;border:1.5px solid #ff9eca; }
+
+        .cat-tag {
+            background: var(--lav-lt); color: #6030a0;
+            padding: 3px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 700;
+            border: 1.5px solid #c8a8f0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-main {
+            background: linear-gradient(135deg, var(--pink), #ff9eca);
+            color: #fff; border: none; border-radius: 20px;
+            padding: 9px 22px; font-weight: 800; font-size: 0.88rem;
+            cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(255,110,180,0.3);
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 7px;
+        }
+
+        .btn-main:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 20px rgba(255,110,180,0.4); color: #fff; }
+
+        .btn-out {
+            background: #fff; border: 2px solid var(--pink-md);
+            color: var(--pink); border-radius: 20px;
+            padding: 9px 18px; font-size: 0.88rem; font-weight: 700;
+            cursor: pointer; transition: all 0.18s;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        .btn-out:hover { background: var(--pink-lt); border-color: var(--pink); color: var(--pink); }
+
+        /* ===== ALERT ===== */
+        .alert { border-radius: 16px; border: none; font-weight: 600; }
+        .alert-success { background: #d4f0c0; color: #145a2a; }
+        .alert-danger  { background: #ffd6e7; color: #a0102a; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #ffb3d9, #c8b5fd);
+            text-align: center; padding: 14px;
+            font-size: 0.84rem; font-weight: 700;
+            color: rgba(255,255,255,0.9);
+        }
+
+        code {
+            background: var(--lav-lt); color: #6030a0;
+            padding: 2px 8px; border-radius: 8px;
+            font-size: 0.84em; font-weight: 700;
+        }
+
+        /* ===== RUNNING CHARACTERS ===== */
+        .runner-strip {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            height: 55px; z-index: 999; pointer-events: none;
+        }
+
+        .rchar {
+            position: absolute; bottom: 6px;
+        }
+
+        .rchar:nth-child(1) { animation: runAcross 12s linear infinite; animation-delay: 0s; }
+        .rchar:nth-child(2) { animation: runAcross 16s linear infinite; animation-delay: 5s; }
+        .rchar:nth-child(3) { animation: runAcross 10s linear infinite; animation-delay: 9s; }
+
+        @keyframes runAcross {
+            0%   { left: -100px; }
+            100% { left: 110vw; }
+        }
+
+        .ricon {
+            font-size: 2.5rem;
+            animation: runBobCute 0.25s ease-in-out infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes runBobCute {
+            0%   { transform: translateY(0) scaleY(1); }
+            100% { transform: translateY(-8px) scaleY(0.92); }
+        }
+
+        .rtxt {
+            font-size: 0.6rem; text-align: center;
+            background: rgba(255,255,255,0.85);
+            color: #e879a0; font-weight: 800;
+            border-radius: 10px; padding: 1px 5px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(255,110,180,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="topnav">
+    <a class="brand-wrap" href="{% url 'lobby' %}">
+        <div class="brand-icon">🏥</div>
+        <div>
+            <div class="brand-name">MediStock 💊</div>
+            <div class="brand-sub">โรงพยาบาลพิชัย</div>
+        </div>
+    </a>
+    <div class="nav-menu">
+        <a href="{% url 'lobby' %}"        class="{% if request.resolver_match.url_name == 'lobby' %}active{% endif %}">🏠 หน้าหลัก</a>
+        <a href="{% url 'index' %}"        class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">💊 คลังยา</a>
+        <a href="{% url 'add_medicine' %}" class="{% if request.resolver_match.url_name == 'add_medicine' %}active{% endif %}">➕ เพิ่มยา</a>
+        <a href="{% url 'about' %}"        class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">📊 สถิติ</a>
+        <a href="/admin/" target="_blank">🔐 Admin</a>
+    </div>
+</nav>
+
+<div class="page-hdr">
+    <h1>{% block page_title %}🌸 MediStock{% endblock %}</h1>
+    <p>{% block page_sub %}ระบบจัดการคลังยาน่ารัก — โรงพยาบาลพิชัย 💕{% endblock %}</p>
+</div>
+
+{% block kpi %}{% endblock %}
+
+<div style="padding:0 32px;">
+    {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'success' %}success{% else %}danger{% endif %} alert-dismissible fade show mb-3">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="content">{% block content %}{% endblock %}</div>
+
+<footer>
+    🏥 MediStock — โรงพยาบาลพิชัย 💊 &copy; 2025 | ICT12367 🌸
+</footer>
+
+<!-- Running Characters on all pages -->
+<div class="runner-strip">
+    <div class="rchar">
+        <div class="ricon">🧑‍⚕️</div>
+        <div class="rtxt">หมอวิ่งมา! 💨</div>
+    </div>
+    <div class="rchar">
+        <div class="ricon">💊</div>
+        <div class="rtxt">ยาวิ่งตาม!</div>
+    </div>
+    <div class="rchar">
+        <div class="ricon">👩‍⚕️</div>
+        <div class="rtxt">พยาบาล! 🌸</div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

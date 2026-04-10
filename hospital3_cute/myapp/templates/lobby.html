@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 MediStock — โรงพยาบาลพิชัย</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Sarabun', sans-serif; overflow-x: hidden; background: #fff0f5; }
+
+        /* ===== PASTEL ANIMATED BG ===== */
+        .lobby-wrap {
+            min-height: 100vh;
+            background: linear-gradient(135deg,
+                #ffd6e7 0%, #ffecf5 15%,
+                #c8f0fe 30%, #e0f7fa 45%,
+                #e8d5ff 60%, #fff0f5 75%,
+                #d4f0c0 90%, #ffd6e7 100%
+            );
+            background-size: 400% 400%;
+            animation: softGrad 10s ease infinite;
+            position: relative; overflow: hidden;
+        }
+
+        @keyframes softGrad {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== CLOUDS ===== */
+        .cloud {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.4;
+            animation: cloudDrift linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes cloudDrift {
+            0%   { transform: translateX(-200px); }
+            100% { transform: translateX(110vw); }
+        }
+
+        /* ===== HEARTS RAIN ===== */
+        .heart {
+            position: absolute;
+            animation: heartFall linear infinite;
+            pointer-events: none;
+            font-size: 1.2rem;
+        }
+
+        @keyframes heartFall {
+            0%   { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== SPARKLES ===== */
+        .sparkle {
+            position: absolute;
+            animation: sparkleAnim ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleAnim {
+            0%,100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50%      { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        /* ===== NAVBAR ===== */
+        .lnav {
+            padding: 18px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative; z-index: 20;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255,182,213,0.4);
+        }
+
+        .lbrand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+        .lbrand-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #ff9eca, #ffb3d9, #ffd6e7);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 4px 15px rgba(255,100,170,0.3);
+            animation: heartBeat 2s ease-in-out infinite;
+            border: 3px solid #fff;
+        }
+
+        @keyframes heartBeat {
+            0%,100% { transform: scale(1); }
+            14%      { transform: scale(1.1); }
+            28%      { transform: scale(1); }
+            42%      { transform: scale(1.05); }
+            70%      { transform: scale(1); }
+        }
+
+        .lbrand-name { font-size: 1.3rem; font-weight: 800; color: #e879a0; }
+        .lbrand-sub  { font-size: 0.72rem; color: #f0a0c0; }
+
+        .lnav-btns { display: flex; gap: 10px; }
+
+        .lbtn-cute {
+            background: linear-gradient(135deg, #ffb3d9, #ffd6e7);
+            border: 2px solid #ff9eca;
+            color: #c0405a; padding: 8px 20px; border-radius: 30px;
+            text-decoration: none; font-size: 0.84rem; font-weight: 700;
+            transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px;
+            box-shadow: 0 3px 10px rgba(255,100,170,0.2);
+        }
+
+        .lbtn-cute:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 20px rgba(255,100,170,0.3); color: #c0405a; }
+
+        .lbtn-solid {
+            background: linear-gradient(135deg, #ff6eb4, #ff9eca);
+            color: #fff; border: none;
+            padding: 9px 24px; border-radius: 30px;
+            text-decoration: none; font-size: 0.88rem; font-weight: 800;
+            box-shadow: 0 4px 15px rgba(255,100,170,0.4); transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 7px;
+        }
+
+        .lbtn-solid:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(255,100,170,0.5); color: #fff; }
+
+        /* ===== HERO CONTENT ===== */
+        .hero-body {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 40px 32px 20px;
+            position: relative; z-index: 10;
+        }
+
+        /* Big cute icon */
+        .hero-icon-big {
+            font-size: 6rem;
+            animation: heroFloat 3s ease-in-out infinite;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 8px 20px rgba(255,100,170,0.3));
+        }
+
+        @keyframes heroFloat {
+            0%,100% { transform: translateY(0) rotate(-5deg); }
+            50%      { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .cute-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #ffb3d9;
+            border-radius: 30px; padding: 6px 22px;
+            color: #e879a0; font-size: 0.82rem; font-weight: 700;
+            margin-bottom: 18px; backdrop-filter: blur(6px);
+            box-shadow: 0 3px 12px rgba(255,100,170,0.15);
+        }
+
+        .hero-title {
+            font-size: 3.2rem; font-weight: 800; line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-title .t1 { color: #e879a0; }
+        .hero-title .t2 {
+            background: linear-gradient(135deg, #ff6eb4, #a78bfa, #60d4f5, #34d399);
+            background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleColor 4s ease infinite;
+        }
+
+        @keyframes titleColor {
+            0%,100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        .hero-sub {
+            color: #c06080; font-size: 1rem;
+            margin-bottom: 32px; line-height: 1.7; max-width: 480px;
+        }
+
+        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        .hbtn-pink {
+            background: linear-gradient(135deg, #ff6eb4, #ff9eca);
+            color: #fff; border: none; border-radius: 30px;
+            padding: 14px 36px; font-size: 1rem; font-weight: 800;
+            text-decoration: none; transition: all 0.2s;
+            box-shadow: 0 6px 20px rgba(255,100,170,0.4);
+            display: inline-flex; align-items: center; gap: 9px;
+            animation: btnPop 3s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes btnPop {
+            0%,85%,100% { transform: scale(1); }
+            90%           { transform: scale(1.06); }
+            95%           { transform: scale(0.97); }
+        }
+
+        .hbtn-pink:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 28px rgba(255,100,170,0.5); color: #fff; }
+
+        .hbtn-mint {
+            background: linear-gradient(135deg, #34d399, #6ee7b7);
+            color: #fff; border: none; border-radius: 30px;
+            padding: 14px 30px; font-size: 1rem; font-weight: 800;
+            text-decoration: none; transition: all 0.2s;
+            box-shadow: 0 6px 20px rgba(52,211,153,0.35);
+            display: inline-flex; align-items: center; gap: 9px;
+        }
+
+        .hbtn-mint:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 28px rgba(52,211,153,0.45); color: #fff; }
+
+        /* ===== STAT CARDS ===== */
+        .stat-row {
+            display: flex; justify-content: center; gap: 16px;
+            padding: 20px 40px 30px;
+            flex-wrap: wrap; position: relative; z-index: 10;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 20px; padding: 18px 24px;
+            text-align: center; min-width: 120px;
+            border: 2px solid rgba(255,182,213,0.5);
+            box-shadow: 0 4px 16px rgba(255,100,170,0.12);
+            transition: transform 0.2s;
+            animation: cardPop ease-in-out infinite;
+        }
+
+        .stat-card:nth-child(1) { animation-duration: 3s; animation-delay: 0s; }
+        .stat-card:nth-child(2) { animation-duration: 3.5s; animation-delay: 0.3s; }
+        .stat-card:nth-child(3) { animation-duration: 4s; animation-delay: 0.6s; }
+        .stat-card:nth-child(4) { animation-duration: 3.2s; animation-delay: 0.9s; }
+
+        @keyframes cardPop {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        .stat-card:hover { transform: scale(1.08) !important; }
+        .stat-num   { font-size: 2.2rem; font-weight: 800; }
+        .stat-label { font-size: 0.75rem; color: #c06080; margin-top: 3px; font-weight: 600; }
+
+        /* ===== FEATURES ===== */
+        .feat-sec {
+            padding: 60px 40px;
+            background: linear-gradient(180deg, rgba(255,240,245,0) 0%, #fff0f5 30%);
+        }
+
+        .sec-title { text-align: center; font-size: 1.9rem; font-weight: 800; color: #e879a0; margin-bottom: 6px; }
+        .sec-sub   { text-align: center; color: #c06080; margin-bottom: 40px; }
+
+        .feat-card {
+            background: rgba(255,255,255,0.85);
+            border-radius: 22px; padding: 26px 20px;
+            border: 2px solid #ffd6e7;
+            box-shadow: 0 4px 16px rgba(255,100,170,0.1);
+            text-align: center; height: 100%;
+            transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+
+        .feat-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #ff9eca, #a78bfa, #60d4f5);
+            background-size: 200% 200%;
+            animation: titleColor 3s ease infinite;
+        }
+
+        .feat-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 16px 32px rgba(255,100,170,0.2); border-color: #ffb3d9; }
+
+        .feat-icon-wrap {
+            width: 65px; height: 65px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 14px;
+            animation: iconFloat2 3s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        @keyframes iconFloat2 {
+            0%,100% { transform: translateY(0) scale(1); }
+            50%      { transform: translateY(-6px) scale(1.05); }
+        }
+
+        .feat-card:nth-child(2) .feat-icon-wrap { animation-delay: 0.4s; }
+        .feat-card:nth-child(3) .feat-icon-wrap { animation-delay: 0.8s; }
+        .feat-card:nth-child(4) .feat-icon-wrap { animation-delay: 1.2s; }
+        .feat-card:nth-child(5) .feat-icon-wrap { animation-delay: 1.6s; }
+        .feat-card:nth-child(6) .feat-icon-wrap { animation-delay: 2s; }
+
+        .feat-title { font-size: 1rem; font-weight: 800; color: #c0405a; margin-bottom: 8px; }
+        .feat-desc  { font-size: 0.83rem; color: #888; line-height: 1.6; }
+
+        /* ===== CTA ===== */
+        .cta-sec {
+            background: linear-gradient(135deg, #ffd6e7 0%, #e8d5ff 50%, #c8f0fe 100%);
+            padding: 60px 40px; text-align: center;
+            border-top: 3px dashed #ffb3d9;
+        }
+
+        .cta-sec h2 { font-size: 2rem; font-weight: 800; color: #e879a0; margin-bottom: 10px; }
+        .cta-sec p  { color: #c06080; margin-bottom: 28px; font-size: 0.95rem; }
+
+        /* Footer */
+        .lfooter {
+            background: linear-gradient(135deg, #ff9eca, #c78bfa);
+            color: rgba(255,255,255,0.85);
+            text-align: center; padding: 16px; font-size: 0.85rem; font-weight: 600;
+        }
+
+        /* ===== RUNNING NURSE ===== */
+        .runner-strip {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            height: 60px; z-index: 999; pointer-events: none;
+            background: linear-gradient(180deg, transparent, rgba(255,210,230,0.3));
+        }
+
+        .runner {
+            position: absolute; bottom: 8px;
+            animation: runAcross 10s linear infinite;
+        }
+
+        .runner:nth-child(2) { animation-delay: 4s; animation-duration: 13s; }
+        .runner:nth-child(3) { animation-delay: 7s; animation-duration: 8s; }
+
+        @keyframes runAcross {
+            0%   { left: -100px; }
+            100% { left: 110vw; }
+        }
+
+        .runner-icon {
+            font-size: 2.8rem;
+            animation: runBob 0.28s ease-in-out infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes runBob {
+            0%   { transform: translateY(0) scaleX(1); }
+            100% { transform: translateY(-7px) scaleX(0.95); }
+        }
+
+        .runner-txt {
+            font-size: 0.65rem; color: #e879a0; font-weight: 800;
+            text-align: center; white-space: nowrap;
+            background: rgba(255,255,255,0.8);
+            border-radius: 10px; padding: 1px 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="lobby-wrap">
+
+    <!-- Clouds drifting -->
+    <div class="cloud" style="top:8%;animation-duration:25s;animation-delay:0s;">☁️</div>
+    <div class="cloud" style="top:18%;animation-duration:35s;animation-delay:8s;font-size:2rem;opacity:0.25;">☁️</div>
+    <div class="cloud" style="top:5%;animation-duration:40s;animation-delay:15s;font-size:4rem;opacity:0.2;">☁️</div>
+
+    <!-- Hearts falling -->
+    <div class="heart" style="left:5%;animation-duration:6s;animation-delay:0s;">💕</div>
+    <div class="heart" style="left:20%;animation-duration:8s;animation-delay:1s;font-size:0.9rem;">💗</div>
+    <div class="heart" style="left:40%;animation-duration:7s;animation-delay:2s;">💖</div>
+    <div class="heart" style="left:60%;animation-duration:9s;animation-delay:0.5s;font-size:1rem;">💓</div>
+    <div class="heart" style="left:75%;animation-duration:6.5s;animation-delay:3s;font-size:0.8rem;">💝</div>
+    <div class="heart" style="left:88%;animation-duration:8.5s;animation-delay:1.5s;">💗</div>
+    <div class="heart" style="left:32%;animation-duration:7.5s;animation-delay:4s;font-size:0.9rem;">✨</div>
+    <div class="heart" style="left:55%;animation-duration:10s;animation-delay:2.5s;">⭐</div>
+
+    <!-- Sparkles -->
+    <div class="sparkle" style="top:25%;left:10%;font-size:1.5rem;animation-duration:2s;animation-delay:0s;">✨</div>
+    <div class="sparkle" style="top:40%;right:8%;font-size:1.2rem;animation-duration:2.5s;animation-delay:0.5s;">⭐</div>
+    <div class="sparkle" style="top:60%;left:30%;font-size:1rem;animation-duration:3s;animation-delay:1s;">💫</div>
+    <div class="sparkle" style="top:30%;right:20%;font-size:1.8rem;animation-duration:2s;animation-delay:1.5s;">🌟</div>
+
+    <!-- Navbar -->
+    <div class="lnav">
+        <div class="lbrand">
+            <div class="lbrand-icon">🏥</div>
+            <div>
+                <div class="lbrand-name">MediStock 💊</div>
+                <div class="lbrand-sub">โรงพยาบาลพิชัย • ICT12367</div>
+            </div>
+        </div>
+        <div class="lnav-btns">
+            <a href="{% url 'index' %}" class="lbtn-cute">🌸 คลังยา</a>
+            <a href="{% url 'index' %}" class="lbtn-solid">💖 เข้าสู่ระบบ</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero-body">
+        <div class="hero-icon-big">🏥</div>
+        <div class="cute-chip">🌸 โรงพยาบาลพิชัย — ICT12367 🌸</div>
+        <h1 class="hero-title">
+            <span class="t1">ระบบจัดการ</span><br>
+            <span class="t2">คลังยา MediStock 💊</span>
+        </h1>
+        <p class="hero-sub">
+            จัดการสต็อกยาอย่างมืออาชีพ น่ารัก ครบ ชัด ทันสมัย 🌟<br>
+            พัฒนาด้วย Django Framework (MVT Architecture)
+        </p>
+        <div class="hero-btns">
+            <a href="{% url 'index' %}" class="hbtn-pink">
+                💊 เข้าสู่ระบบคลังยา
+            </a>
+            <a href="{% url 'about' %}" class="hbtn-mint">
+                📊 ดูสถิติ
+            </a>
+        </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stat-row">
+        <div class="stat-card">
+            <div style="font-size:2rem;margin-bottom:4px;">💊</div>
+            <div class="stat-num" style="color:#e879a0;">{{ total }}</div>
+            <div class="stat-label">รายการทั้งหมด</div>
+        </div>
+        <div class="stat-card">
+            <div style="font-size:2rem;margin-bottom:4px;">✅</div>
+            <div class="stat-num" style="color:#34d399;">{{ ready }}</div>
+            <div class="stat-label">พร้อมใช้</div>
+        </div>
+        <div class="stat-card">
+            <div style="font-size:2rem;margin-bottom:4px;">⚠️</div>
+            <div class="stat-num" style="color:#f59e0b;">{{ low }}</div>
+            <div class="stat-label">ใกล้หมด</div>
+        </div>
+        <div class="stat-card">
+            <div style="font-size:2rem;margin-bottom:4px;">❌</div>
+            <div class="stat-num" style="color:#f43f5e;">{{ out }}</div>
+            <div class="stat-label">หมดสต็อก</div>
+        </div>
+    </div>
+
+</div><!-- end lobby-wrap -->
+
+<!-- Features -->
+<div class="feat-sec">
+    <h2 class="sec-title">🌟 ฟีเจอร์ของระบบ</h2>
+    <p class="sec-sub">ครบทุกฟังก์ชัน น่ารักทุกหน้า 🌸</p>
+    <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="feat-card">
+                <div class="feat-icon-wrap" style="background:#ffd6e7;">📋</div>
+                <div class="feat-title">แสดงข้อมูล</div>
+                <div class="feat-desc">ตารางน่ารัก พร้อม KPI Cards</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="feat-card">
+                <div class="feat-icon-wrap" style="background:#c8f0fe;">🔍</div>
+                <div class="feat-title">ค้นหา</div>
+                <div class="feat-desc">หายาได้ง่ายๆ สะดวกมาก</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="feat-card">
+                <div class="feat-icon-wrap" style="background:#d4f0c0;">➕</div>
+                <div class="feat-title">เพิ่มยา</div>
+                <div class="feat-desc">เพิ่มรายการยาใหม่ได้เลย</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="feat-card">
+                <div class="feat-icon-wrap" style="background:#fffacd;">✏️</div>
+                <div class="feat-title">แก้ไข</div>
+                <div class="feat-desc">แก้ไขข้อมูลได้ทุกเวลา</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="feat-card">
+                <div class="feat-icon-wrap" style="background:#ffd6e7;">🗑️</div>
+                <div class="feat-title">ลบ</div>
+                <div class="feat-desc">ลบพร้อมยืนยันก่อน</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="feat-card">
+                <div class="feat-icon-wrap" style="background:#e8d5ff;">📊</div>
+                <div class="feat-title">สถิติ</div>
+                <div class="feat-desc">ดูภาพรวมคลังยาทั้งหมด</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+    <div style="font-size:4rem;animation:heroFloat 3s ease-in-out infinite;display:inline-block;margin-bottom:12px;">🌸</div>
+    <h2>มาเริ่มใช้งานกันเลย! 💕</h2>
+    <p>ระบบจัดการคลังยาที่น่ารักที่สุด 🌟</p>
+    <a href="{% url 'index' %}" class="hbtn-pink">
+        💊 เข้าสู่ระบบคลังยา
+    </a>
+</div>
+
+<div class="lfooter">
+    🏥 MediStock — โรงพยาบาลพิชัย 💊 &copy; 2025 | ICT12367 🌸
+</div>
+
+<!-- Running Characters -->
+<div class="runner-strip">
+    <div class="runner">
+        <div class="runner-icon">🧑‍⚕️</div>
+        <div class="runner-txt">หมอวิ่งมา!</div>
+    </div>
+    <div class="runner">
+        <div class="runner-icon">💊</div>
+        <div class="runner-txt">ยาวิ่งตาม!</div>
+    </div>
+    <div class="runner">
+        <div class="runner-icon">👩‍⚕️</div>
+        <div class="runner-txt">พยาบาลตาม!</div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<style>
+    @keyframes heroFloat {
+        0%,100% { transform: translateY(0) rotate(-5deg); }
+        50%      { transform: translateY(-15px) rotate(5deg); }
+    }
+    @keyframes hbtn-pink { }
+</style>
+</body>
+</html>

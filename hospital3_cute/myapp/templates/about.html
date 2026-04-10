@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}📊 สถิติ - MediStock{% endblock %}
+{% block page_title %}📊 สถิติ & เกี่ยวกับระบบ 🌸{% endblock %}
+{% block page_sub %}ข้อมูลสรุปน่ารักๆ ของคลังยา MediStock 💕{% endblock %}
+
+{% block kpi %}
+<div class="kpi-row">
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#ffd6e7;">💊</div>
+                <div><div class="kpi-num" style="color:#e879a0;">{{ total }}</div><div class="kpi-label">ทั้งหมด</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#d4f0c0;">✅</div>
+                <div><div class="kpi-num" style="color:#16a34a;">{{ ready }}</div><div class="kpi-label">พร้อมใช้</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#fffacd;">⚠️</div>
+                <div><div class="kpi-num" style="color:#ca8a04;">{{ low }}</div><div class="kpi-label">ใกล้หมด</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#ffd6e7;">❌</div>
+                <div><div class="kpi-num" style="color:#e11d48;">{{ out }}</div><div class="kpi-label">หมดสต็อก</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="panel h-100">
+            <div class="panel-head">
+                <span class="panel-title">ℹ️ ข้อมูลระบบ</span>
+            </div>
+            <div class="p-4">
+                <table class="table table-borderless table-sm">
+                    <tr><td style="color:#c06080;font-weight:700;width:45%">🏥 ชื่อระบบ</td><td class="fw-bold" style="color:#c0405a;">MediStock</td></tr>
+                    <tr><td style="color:#c06080;font-weight:700;">🏨 โรงพยาบาล</td><td class="fw-bold" style="color:#c0405a;">โรงพยาบาลพิชัย</td></tr>
+                    <tr><td style="color:#c06080;font-weight:700;">⚙️ Framework</td><td><span class="b-ready">Django</span></td></tr>
+                    <tr><td style="color:#c06080;font-weight:700;">🏗️ สถาปัตยกรรม</td><td class="fw-bold" style="color:#c0405a;">MVT</td></tr>
+                    <tr><td style="color:#c06080;font-weight:700;">🗄️ ฐานข้อมูล</td><td class="fw-bold" style="color:#c0405a;">SQLite3</td></tr>
+                    <tr><td style="color:#c06080;font-weight:700;">🏷️ รุ่น</td><td><span class="cat-tag">v0.2</span></td></tr>
+                    <tr><td style="color:#c06080;font-weight:700;">📚 รหัสวิชา</td><td class="fw-bold" style="color:#e879a0;">ICT12367</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel h-100">
+            <div class="panel-head">
+                <span class="panel-title">✨ ฟีเจอร์ระบบ</span>
+            </div>
+            <div class="p-4">
+                <ul class="list-unstyled mb-0">
+                    {% for feat in features %}
+                    <li class="d-flex align-items-center gap-3 mb-3">
+                        <div style="width:30px;height:30px;background:linear-gradient(135deg,#ff9eca,#c8b5fd);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">
+                            💖
+                        </div>
+                        <span style="color:#c0405a;font-weight:600;">{{ feat }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

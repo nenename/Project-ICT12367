@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - MediStock 🌸{% endblock %}
+{% block page_title %}🌸 {{ title }}{% endblock %}
+{% block page_sub %}กรอกข้อมูลให้ครบถ้วนแล้วกดบันทึกนะคะ 💕{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="panel">
+            <div class="panel-head">
+                <span class="panel-title">📋 แบบฟอร์มข้อมูลยา 💊</span>
+            </div>
+            <div class="p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">🔖 {{ form.med_code.label }} <span class="text-danger">*</span></label>
+                            {{ form.med_code }}
+                            {% if form.med_code.errors %}<div class="text-danger small mt-1">{{ form.med_code.errors }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold" style="color:#c06080;">💊 {{ form.name.label }} <span class="text-danger">*</span></label>
+                            {{ form.name }}
+                            {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">🏷️ {{ form.category.label }} <span class="text-danger">*</span></label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">📦 {{ form.unit.label }} <span class="text-danger">*</span></label>
+                            {{ form.unit }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">🏷️ {{ form.status.label }} <span class="text-danger">*</span></label>
+                            {{ form.status }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">📦 {{ form.stock.label }} <span class="text-danger">*</span></label>
+                            {{ form.stock }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">💰 {{ form.price.label }} <span class="text-danger">*</span></label>
+                            {{ form.price }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold" style="color:#c06080;">📅 {{ form.expire_date.label }} <span class="text-danger">*</span></label>
+                            {{ form.expire_date }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold" style="color:#c06080;">🏭 {{ form.supplier.label }} <span class="text-danger">*</span></label>
+                            {{ form.supplier }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold" style="color:#c06080;">📝 {{ form.note.label }}</label>
+                            {{ form.note }}
+                        </div>
+                    </div>
+                    <hr class="my-4" style="border-color:#ffd6e7;border-width:2px;">
+                    <div class="d-flex justify-content-end gap-3">
+                        <a href="{% url 'index' %}" class="btn-out">✖️ ยกเลิก</a>
+                        <button type="submit" class="btn-main">💾 บันทึกข้อมูล</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
